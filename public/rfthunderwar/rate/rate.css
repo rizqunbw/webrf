@@ -1,17 +1,24 @@
-/* RF THUNDER PvP — panel in-game: dark navy, cyan, gold. Tanpa foto/logo. Scoped #thunder-rate. */
-#thunder-rate{box-sizing:border-box;font-family:system-ui,Arial,sans-serif;color:#eaf6ff;max-width:640px;margin:0 auto}
+/* RF Thunder PvP — Server Rate.
+   Arah design (skill frontend-design): bahasa visualnya jendela UI in-game RF,
+   bukan template web. Token: baja #232e38, panel #141a21, kuningan kusam #a98c54,
+   teks tulang #d9d4c7, cyan listrik #57c8e8 cuma buat angka.
+   Tanpa gradient, tanpa glow, tanpa kartu membulat — bevel dan garis lurus. */
+#thunder-rate{box-sizing:border-box;font-family:Tahoma,Verdana,Arial,sans-serif;color:#d9d4c7;max-width:560px;margin:0 auto;font-size:13px}
 #thunder-rate *{box-sizing:border-box}
-#thunder-rate .thunder-window{background:linear-gradient(180deg,#0a1e3a,#050f20);border:1px solid #2a5a8a;border-radius:6px;box-shadow:inset 0 0 0 1px rgba(34,211,238,.15),0 10px 30px rgba(0,0,0,.45);overflow:hidden}
-#thunder-rate .thunder-titlebar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 14px;background:linear-gradient(180deg,#12325c,#0a1e3a);border-bottom:1px solid #d4af37}
-#thunder-rate .thunder-title{color:#ffd23f;font-weight:800;letter-spacing:2px;text-transform:uppercase;font-size:15px}
-#thunder-rate .thunder-title-sub{color:#22d3ee;font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase}
-#thunder-rate .thunder-rows{padding:10px;display:flex;flex-direction:column;gap:8px}
-#thunder-rate .thunder-row{display:flex;align-items:center;gap:12px;padding:8px 10px;background:rgba(4,11,24,.65);border:1px solid rgba(34,211,238,.28);border-radius:4px}
-/* Slot icon kaya inventory in-game / NVM: 40x40, kosong, siap diisi <img>. */
-#thunder-rate .thunder-slot{width:40px;height:40px;flex:0 0 40px;background:#02070f;border:1px solid #2a5a8a;border-radius:4px;box-shadow:inset 0 0 8px rgba(0,0,0,.9),inset 0 0 0 1px rgba(34,211,238,.12);display:flex;align-items:center;justify-content:center;overflow:hidden}
-#thunder-rate .thunder-slot img{width:100%;height:100%;object-fit:contain}
-#thunder-rate .thunder-label{flex:1;color:#d7ecff;font-weight:700;font-size:15px;line-height:1.35}
-#thunder-rate .thunder-label span{color:#8fb8d8;font-weight:600;font-size:13px}
-#thunder-rate .thunder-value{color:#22d3ee;font-weight:800;font-size:22px;white-space:nowrap}
-#thunder-rate .thunder-value-gold{color:#ffd23f}
-@media(max-width:480px){#thunder-rate .thunder-value{font-size:18px}#thunder-rate .thunder-label{font-size:14px}}
+#thunder-rate .thunder-window{background:#141a21;border:1px solid #05080b;box-shadow:inset 0 0 0 1px #3a4653,inset 0 0 0 3px #1b232d}
+#thunder-rate .thunder-titlebar{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:8px 12px;background:#232e38;border-bottom:1px solid #05080b;box-shadow:inset 0 1px 0 #46545f,inset 0 -1px 0 #a98c54}
+#thunder-rate .thunder-title{color:#e8dfc8;font-weight:bold;font-size:14px}
+#thunder-rate .thunder-title-sub{color:#8d99a5;font-size:11px}
+#thunder-rate .thunder-rows{padding:4px 0}
+#thunder-rate .thunder-row{display:flex;align-items:center;gap:10px;padding:7px 12px;border-bottom:1px solid #232b34}
+#thunder-rate .thunder-row:last-child{border-bottom:0}
+#thunder-rate .thunder-row:hover{background:#1a222b}
+/* Slot inventory in-game: sel cekung 36x36, siap diisi <img> icon item. */
+#thunder-rate .thunder-slot{width:36px;height:36px;flex:0 0 36px;background:#0b0f14;border:1px solid #05080b;box-shadow:inset 0 0 0 1px #2c3742,inset 2px 2px 4px rgba(0,0,0,.8);display:flex;align-items:center;justify-content:center;overflow:hidden}
+#thunder-rate .thunder-slot img{width:32px;height:32px;object-fit:contain;image-rendering:pixelated}
+#thunder-rate .thunder-label{flex:1;color:#d9d4c7;line-height:1.4}
+#thunder-rate .thunder-label span{color:#8d99a5;font-size:11px;margin-left:4px}
+/* Angka di field cekung kaya stat di character window. */
+#thunder-rate .thunder-value{min-width:86px;text-align:right;padding:4px 8px;background:#0b0f14;border:1px solid #05080b;box-shadow:inset 0 0 0 1px #2c3742,inset 2px 2px 4px rgba(0,0,0,.8);color:#57c8e8;font-weight:bold;font-size:15px;font-variant-numeric:tabular-nums;white-space:nowrap}
+#thunder-rate .thunder-foot{padding:8px 12px;border-top:1px solid #05080b;box-shadow:inset 0 1px 0 #232b34;color:#8d99a5;font-size:11px}
+@media(max-width:480px){#thunder-rate .thunder-value{min-width:74px;font-size:13px}}
