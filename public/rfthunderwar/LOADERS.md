@@ -21,6 +21,9 @@ loader gak usah dipaste ulang.
 | Drop List | `droplist/loader.html` |
 | NPC List | `npclist/loader.html` |
 | Combine | `combine/loader.html` |
+| New Character Rewards | `newcharacter/loader.html` |
+| Miscellaneous | `miscellaneous/loader.html` |
+| Server Rules | `rules/loader.html` |
 
 CSS tiap fitur scoped `#thunder-<fitur>` biar gak bocor ke site.
 Homepage `index.html` nav-nya juga nunjuk ke loader tiap fitur.
