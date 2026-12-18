@@ -1,5 +1,6 @@
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
+import { createPortal } from "react-dom";
 import { motion, AnimatePresence } from "motion/react";
 import { Search, ChevronDown, Package, Swords } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
@@ -12,15 +13,28 @@ const slug = (n: string) => "n-" + n.toLowerCase().replace(/[^a-z0-9]+/g, "-").r
 type TT = any;
 function Tooltip({ d, labels, x, y }: { d: TT; labels: any; x: number; y: number }) {
   const rows: [string, any][] = [["type",d.type],["level",d.level??d.reqLevel],["hand",d.hand],["race",d.race],["division",d.division],["skill",d.skill],["ammo",Array.isArray(d.ammo)?d.ammo.join(", "):d.ammo],["durability",d.durability],["attack",d.attack],["force",d.force],["avgDefPwr",d.avgDefPwr],["avgDefRange",d.avgDefRange],["defSuccessRate",d.defSuccessRate],["element",d.element],["special",Array.isArray(d.special)?d.special.join(", "):d.special],["target",Array.isArray(d.target)?d.target.join(", "):d.target],["castDelay",d.castDelay],["useStatus",d.useStatus],["rental",d.rental]];
-  const left = x + 330 < window.innerWidth ? x + 18 : x - 318, top = y + 440 < window.innerHeight ? y + 18 : Math.max(8, y - 380);
-  return <div className="thunder-tt pointer-events-none fixed z-[9999] w-[300px] p-3 text-[12px] leading-5" style={{ left: Math.max(8,left), top: Math.max(8,top), background:"rgba(24,30,38,.94)", border:`1px solid ${d.titleColor||"#C8D9FF"}`, ["--tt-border" as any]:d.titleColor||"#C8D9FF", boxShadow:"0 8px 24px rgba(0,0,0,.6)", color:"#D1D1D1" }}>
+  // Portal ke document.body: ancestor CMS/motion yang punya transform/filter
+  // bikin position:fixed nempel ke ancestor itu, bukan viewport -> tooltip
+  // lari ke atas & kepotong header. Di body, fixed = viewport beneran.
+  const ref = useRef<HTMLDivElement>(null);
+  const [pos, setPos] = useState<{left:number,top:number}|null>(null);
+  useLayoutEffect(() => {
+    const el = ref.current; if (!el) return;
+    const w = el.offsetWidth, h = el.offsetHeight, pad = 8, off = 18;
+    let left = x + off + w <= window.innerWidth - pad ? x + off : x - off - w;
+    let top = y + off + h <= window.innerHeight - pad ? y + off : y - off - h;
+    left = Math.min(Math.max(pad, left), Math.max(pad, window.innerWidth - w - pad));
+    top = Math.min(Math.max(pad, top), Math.max(pad, window.innerHeight - h - pad));
+    setPos(p => (p && p.left === left && p.top === top) ? p : { left, top });
+  }, [x, y, d]);
+  return createPortal(<div ref={ref} className="thunder-tt pointer-events-none fixed z-[9999] w-[300px] p-3 text-[12px] leading-5" style={{ position:"fixed", zIndex:9999, pointerEvents:"none", width:300, padding:12, fontSize:12, lineHeight:"20px", visibility: pos ? "visible" : "hidden", left: pos?.left ?? x + 18, top: pos?.top ?? y + 18, background:"rgba(24,30,38,.94)", border:`1px solid ${d.titleColor||"#C8D9FF"}`, ["--tt-border" as any]:d.titleColor||"#C8D9FF", boxShadow:"0 8px 24px rgba(0,0,0,.6)", color:"#D1D1D1" }}>
     <div className="text-center text-[13px] font-semibold" style={{color:d.titleColor||"#C8D9FF"}}>{d.name}</div>
     {d.iconUrl && <img src={d.iconUrl} className="float-right ml-2 h-16 w-16" />}
     {rows.filter(r=>r[1]!=null&&r[1]!=="").map(r=><div key={r[0]} className="flex gap-2"><span className="w-[105px] shrink-0 text-right" style={{color:"#8DACDA"}}>{labels?.[r[0]]||r[0]}</span><span>{String(r[1])}</span></div>)}
     {d.upgrade ? <div className="flex gap-2"><span className="w-[105px] shrink-0 text-right" style={{color:"#8DACDA"}}>{labels?.upgrade||"Upgrade"}</span><span>{Array.from({length:Math.min(d.upgrade,7)}).map((_,i)=><img key={i} src={TT_ICONS.feather} className="inline h-[22px] w-[14px] align-middle" />)}</span></div> : null}
     {Array.isArray(d.action) && <div className="flex gap-2"><span className="w-[105px] shrink-0 text-right" style={{color:"#8DACDA"}}>Action</span><span className="whitespace-nowrap">{["exchange","sell","drop","store"].map((a,i)=><img key={a} title={a} src={TT_ICONS[a+(d.action[i]?"-yes":"-no")]} className="mr-1 inline h-[22px] w-[22px] align-middle" />)}</span></div>}
     {d.desc?.length ? <><div className="clear-both mt-1" style={{color:"#8DACDA"}}>{labels?.desc||"[Description]"}</div><div>{d.desc.map((seg:any,i:number)=><span key={i} style={{color:seg[1]}}>{seg[0]}</span>)}</div></> : null}
-  </div>;
+  </div>, document.body);
 }
 const fmt = (p: number) => { const v = p / 10000; return (v >= 10 ? v.toFixed(1) : v >= 1 ? v.toFixed(2) : v >= 0.01 ? v.toFixed(3) : v.toFixed(4)).replace(/\.?0+$/, "") + "%"; };
 function App() {
