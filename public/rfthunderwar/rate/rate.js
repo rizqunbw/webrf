@@ -1,3 +1,10 @@
-/* RF THUNDER — Server Rate: render from rate.json on GitHub raw. */
+/* RF THUNDER PvP — Server Rate: render rate.json (sama persis dynamic_player.json). */
 (function(){"use strict";var root=document.getElementById("thunder-rate");if(!root)return;root.dataset.thunderReady="1";
-fetch("https://raw.githubusercontent.com/rizqunbw/webrf/main/public/rfthunderwar/rate/rate.json",{cache:"no-store"}).then(function(r){if(!r.ok)throw Error(r.status);return r.json()}).then(function(d){root.dataset.rateJson="loaded";var t=document.getElementById("thunder-rate-table");if(!t||!d.rate)return;var r=d.rate;var rows=[["Max Level",r.maxLevel],["Max Equipment Level",r.maxEquipmentLevel],["EXP Premium Lv1-50",r.expPremium.level1_50],["EXP Premium Lv51-53",r.expPremium.level51_53],["EXP Premium Lv53-55",r.expPremium.level53_55],["Drop Premium",r.dropPremium],["Animus EXP Premium",r.animusExpPremium],["PT Status / Skill / Force",r.ptStatus+" / "+r.ptSkill+" / "+r.ptForceSkill],["Dual Login",r.dualLogin]];t.innerHTML="<tr><th>Rate</th><th>Value</th></tr>"+rows.map(function(x){return "<tr><td>"+x[0]+"</td><td>"+x[1]+"</td></tr>"}).join("")}).catch(function(e){console.warn("[RF Thunder Rate] rate.json",e.message)});})();
+fetch("https://raw.githubusercontent.com/rizqunbw/webrf/main/public/rfthunderwar/rate/rate.json",{cache:"no-store"}).then(function(r){if(!r.ok)throw Error(r.status);return r.json()}).then(function(d){
+var r=(d&&d.rate)||{};root.dataset.rateJson="loaded";
+function set(id,v){var e=document.getElementById(id);if(e&&v!=null)e.textContent=v}
+set("thunder-max-level",r.maxLevel);set("thunder-exp-non",r.expNonPremium);set("thunder-exp-premium",r.expPremium);
+var t=document.getElementById("thunder-rate-table");if(!t)return;
+var rows=[["Max Level",r.maxLevel],["EXP Non-Premium "+(r.expLevel||""),r.expNonPremium],["EXP Premium "+(r.expLevel||""),r.expPremium]];
+t.innerHTML="<tr><th>Rate</th><th>Value</th></tr>"+rows.map(function(x){return "<tr><td>"+x[0]+"</td><td>"+x[1]+"</td></tr>"}).join("");
+}).catch(function(e){console.warn("[RF Thunder Rate] rate.json",e.message)});})();
