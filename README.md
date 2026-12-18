@@ -3,7 +3,7 @@
 Struktur: `public/<server>/`, satu folder per server.
 Sekarang isinya cuma RF Thunder:
 
-- `public/rfthunder/` — website RF Thunder (news, guides, downloads, rate,
+- `public/rfthunderwar/` — website RF Thunder (rfthunderwar.com) (news, guides, downloads, rate,
   patchlogs, donatelist, droplist, npclist, combine; satu folder per fitur)
 
 RF Nevermind TIDAK dipindah ke sini — tetap di repo webnvm.
