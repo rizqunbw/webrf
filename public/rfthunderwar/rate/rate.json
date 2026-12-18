@@ -4,7 +4,7 @@
   "source": "HVNGuard/dynamic_player.json (rfparser, server thunder)",
   "rate": [
     {"label": "Max Level", "value": "66"},
-    {"label": "EXP Non-Premium Lv 1-66", "value": "x99999"},
-    {"label": "EXP Premium Lv 1-66", "value": "x99999"}
+    {"label": "EXP Rate (Non-Premium) Lv 1-66", "value": "x99999"},
+    {"label": "EXP Rate (Premium) Lv 1-66", "value": "x99999"}
   ]
 }
