@@ -1,27 +1,26 @@
-<!-- RF Thunder PvP — Server Rate.
-     Design: jendela UI in-game RF (frame baja bevel, slot inventory), bukan kartu SaaS.
-     Tanpa foto/logo. Slot siap diisi icon item kaya NVM: ganti isi .thunder-slot jadi <img>. -->
+<!-- RF Thunder PvP — Server Rate. Clean, font inherit web, eye catching + full animate. Tanpa foto. Slot siap icon. -->
 <section id="thunder-rate" class="thunder thunder-rate">
   <div class="thunder-window">
+    <div class="thunder-sparks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
     <div class="thunder-titlebar">
       <span class="thunder-title">Server Rate</span>
-      <span class="thunder-title-sub">Thunder PvP</span>
+      <span class="thunder-live"><i></i>Thunder PvP</span>
     </div>
     <div class="thunder-rows">
       <div class="thunder-row">
         <div class="thunder-slot" data-icon="max-level" title="Max Level"></div>
-        <div class="thunder-label">Max Level</div>
-        <div class="thunder-value" id="thunder-max-level">66</div>
+        <div class="thunder-main"><div class="thunder-label">Max Level</div><div class="thunder-bar"><i style="--w:66%"></i></div></div>
+        <div class="thunder-value" id="thunder-max-level" data-count="66">66</div>
       </div>
       <div class="thunder-row">
         <div class="thunder-slot" data-icon="exp-non-premium" title="EXP Non-Premium"></div>
-        <div class="thunder-label">EXP Non-Premium <span>Lv 1-66</span></div>
-        <div class="thunder-value" id="thunder-exp-non">x99999</div>
+        <div class="thunder-main"><div class="thunder-label">EXP Non-Premium <span>Lv 1-66</span></div><div class="thunder-bar"><i style="--w:100%"></i></div></div>
+        <div class="thunder-value" id="thunder-exp-non" data-count="99999" data-prefix="x">x99999</div>
       </div>
       <div class="thunder-row">
         <div class="thunder-slot" data-icon="exp-premium" title="EXP Premium"></div>
-        <div class="thunder-label">EXP Premium <span>Lv 1-66</span></div>
-        <div class="thunder-value" id="thunder-exp-premium">x99999</div>
+        <div class="thunder-main"><div class="thunder-label">EXP Premium <span>Lv 1-66</span></div><div class="thunder-bar"><i style="--w:100%"></i></div></div>
+        <div class="thunder-value" id="thunder-exp-premium" data-count="99999" data-prefix="x">x99999</div>
       </div>
     </div>
     <div class="thunder-foot">Premium dan non-premium sama rata.</div>
