@@ -1,0 +1,14 @@
+/* RF THUNDER — Downloads (public/rfthunderwar/downloads/downloads.css)
+   Scoped: every rule starts with #thunder-downloads so it cannot leak into
+   the rfthunderwar.com site around it (same rule as webnvm). */
+#thunder-downloads{box-sizing:border-box;font-family:system-ui,Arial,sans-serif;background:#0b0f1a;color:#e8ecf5;border:1px solid #26304d;border-radius:16px;padding:28px;max-width:1000px;margin:0 auto}
+#thunder-downloads *{box-sizing:border-box}
+#thunder-downloads h2{margin:0 0 12px;font-size:32px;letter-spacing:.5px}
+#thunder-downloads h2 span{color:#ffd23f}
+#thunder-downloads p{color:#cbd5e1;line-height:1.6}
+#thunder-downloads a{color:#ffd23f;text-decoration:none;font-weight:700}
+#thunder-downloads .thunder-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+#thunder-downloads .thunder-card{background:#131a2e;border:1px solid #26304d;border-radius:16px;padding:22px}
+#thunder-downloads .thunder-card h3{margin-top:0}
+#thunder-downloads table{width:100%;border-collapse:collapse}
+#thunder-downloads td,#thunder-downloads th{padding:12px;border-bottom:1px solid #26304d;text-align:left}

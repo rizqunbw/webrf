@@ -1,0 +1,14 @@
+/* RF THUNDER — Patch Logs (public/rfthunderwar/patchlogs/patchlogs.css)
+   Scoped: every rule starts with #thunder-patchlogs so it cannot leak into
+   the rfthunderwar.com site around it (same rule as webnvm). */
+#thunder-patchlogs{box-sizing:border-box;font-family:system-ui,Arial,sans-serif;background:#0b0f1a;color:#e8ecf5;border:1px solid #26304d;border-radius:16px;padding:28px;max-width:1000px;margin:0 auto}
+#thunder-patchlogs *{box-sizing:border-box}
+#thunder-patchlogs h2{margin:0 0 12px;font-size:32px;letter-spacing:.5px}
+#thunder-patchlogs h2 span{color:#ffd23f}
+#thunder-patchlogs p{color:#cbd5e1;line-height:1.6}
+#thunder-patchlogs a{color:#ffd23f;text-decoration:none;font-weight:700}
+#thunder-patchlogs .thunder-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+#thunder-patchlogs .thunder-card{background:#131a2e;border:1px solid #26304d;border-radius:16px;padding:22px}
+#thunder-patchlogs .thunder-card h3{margin-top:0}
+#thunder-patchlogs table{width:100%;border-collapse:collapse}
+#thunder-patchlogs td,#thunder-patchlogs th{padding:12px;border-bottom:1px solid #26304d;text-align:left}

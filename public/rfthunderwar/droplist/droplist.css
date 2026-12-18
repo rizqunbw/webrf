@@ -1,0 +1,14 @@
+/* RF THUNDER — Drop List (public/rfthunderwar/droplist/droplist.css)
+   Scoped: every rule starts with #thunder-droplist so it cannot leak into
+   the rfthunderwar.com site around it (same rule as webnvm). */
+#thunder-droplist{box-sizing:border-box;font-family:system-ui,Arial,sans-serif;background:#0b0f1a;color:#e8ecf5;border:1px solid #26304d;border-radius:16px;padding:28px;max-width:1000px;margin:0 auto}
+#thunder-droplist *{box-sizing:border-box}
+#thunder-droplist h2{margin:0 0 12px;font-size:32px;letter-spacing:.5px}
+#thunder-droplist h2 span{color:#ffd23f}
+#thunder-droplist p{color:#cbd5e1;line-height:1.6}
+#thunder-droplist a{color:#ffd23f;text-decoration:none;font-weight:700}
+#thunder-droplist .thunder-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+#thunder-droplist .thunder-card{background:#131a2e;border:1px solid #26304d;border-radius:16px;padding:22px}
+#thunder-droplist .thunder-card h3{margin-top:0}
+#thunder-droplist table{width:100%;border-collapse:collapse}
+#thunder-droplist td,#thunder-droplist th{padding:12px;border-bottom:1px solid #26304d;text-align:left}
