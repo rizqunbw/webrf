@@ -1,10 +1,27 @@
 {
   "server": "RF Thunder PvP",
   "updated": "2026-12-18",
-  "source": "HVNGuard/dynamic_player.json (rfparser, server thunder)",
+  "source": "HVNGuard/dynamic_player.json (rfparser, server thunder) + Drop Rate manual (no server setting)",
   "rate": [
-    {"label": "Max Level", "value": "66"},
-    {"label": "EXP Rate (Non-Premium) Lv 1-66", "value": "x99999"},
-    {"label": "EXP Rate (Premium) Lv 1-66", "value": "x99999"}
+    {
+      "label": "Max Level",
+      "value": "66"
+    },
+    {
+      "label": "EXP Rate (Non-Premium) Lv 1-66",
+      "value": "x99999"
+    },
+    {
+      "label": "EXP Rate (Premium) Lv 1-66",
+      "value": "x99999"
+    },
+    {
+      "label": "Drop Rate",
+      "value": "x10"
+    },
+    {
+      "label": "Drop Rate (Premium)",
+      "value": "x25"
+    }
   ]
 }
