@@ -1,37 +1,25 @@
-/* RF Thunder rate: clean, font inherit web, eye catching + full animate. */
-#thunder-rate{box-sizing:border-box;font-family:inherit;color:#e8eef4;max-width:640px;margin:0 auto}
-#thunder-rate *{box-sizing:border-box;font-family:inherit}
-#thunder-rate .thunder-window{position:relative;overflow:hidden;background:none;border:none;border-radius:0;box-shadow:none;outline:none;animation:thunder-in .7s cubic-bezier(.2,.9,.25,1) both}
-#thunder-rate .thunder-window:before{content:"";position:absolute;inset:0;background:none;pointer-events:none}
-#thunder-rate .thunder-window:after{content:"";position:absolute;top:0;left:-40%;width:35%;height:2px;background:linear-gradient(90deg,transparent,#57c8e8,#fff,#f0c040,transparent);animation:thunder-sweep 3.2s ease-in-out infinite}
-@keyframes thunder-in{from{opacity:0;transform:translateY(18px) scale(.985)}to{opacity:1;transform:none}}
-@keyframes thunder-sweep{0%{left:-40%}55%,100%{left:105%}}
-#thunder-rate .thunder-sparks i{position:absolute;width:4px;height:4px;border-radius:50%;background:#7fdcff;opacity:0;animation:thunder-spark 3.6s linear infinite}
-#thunder-rate .thunder-sparks i:nth-child(1){left:12%;bottom:8%}#thunder-rate .thunder-sparks i:nth-child(2){left:28%;bottom:4%;animation-delay:.7s}#thunder-rate .thunder-sparks i:nth-child(3){left:52%;bottom:10%;animation-delay:1.3s}#thunder-rate .thunder-sparks i:nth-child(4){left:71%;bottom:5%;animation-delay:1.9s}#thunder-rate .thunder-sparks i:nth-child(5){left:86%;bottom:12%;animation-delay:2.5s}#thunder-rate .thunder-sparks i:nth-child(6){left:94%;bottom:6%;animation-delay:3s}
-@keyframes thunder-spark{0%{opacity:0;transform:translateY(0)}15%{opacity:1}100%{opacity:0;transform:translateY(-150px) translateX(14px)}}
-@keyframes thunder-shine{to{background-position:200% 0}}
-@keyframes thunder-pulse{70%{box-shadow:0 0 0 9px rgba(57,230,163,0)}100%{box-shadow:0 0 0 0 rgba(57,230,163,0)}}
-#thunder-rate .thunder-rows{position:relative;padding:14px 12px 8px;display:grid;gap:8px}
-#thunder-rate .thunder-row{display:flex;align-items:center;gap:14px;padding:12px;border:none;border-radius:0;background:none;box-shadow:none;outline:none;transition:transform .25s,background .25s;animation:thunder-row .65s cubic-bezier(.2,.9,.25,1) both}
-#thunder-rate .thunder-row:nth-child(2){animation-delay:.12s}#thunder-rate .thunder-row:nth-child(3){animation-delay:.24s}
-@keyframes thunder-row{from{opacity:0;transform:translateX(-22px)}to{opacity:1;transform:none}}
-#thunder-rate .thunder-row:hover{transform:translateY(-2px) scale(1.01);background:none}
-#thunder-rate .thunder-slot{width:44px;height:44px;flex:0 0 44px;border:none;border-radius:0;background:none;box-shadow:none;outline:none;display:flex;align-items:center;justify-content:center;animation:thunder-slot 2.6s ease-in-out infinite}
-#thunder-rate .thunder-icon-gold{color:#f0c040;background:none}
-#thunder-rate .thunder-icon-cyan{color:#57c8e8;background:none}
-@keyframes thunder-slot{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}}50%{box-shadow:inset 0 0 0 1px rgba(255,255,255,.06),0 0 18px rgba(87,200,232,.35)}}
-#thunder-rate .thunder-slot svg{width:24px;height:24px}
-#thunder-rate .thunder-main{flex:1;min-width:0}
-#thunder-rate .thunder-label{font-weight:700;line-height:1.35}
-#thunder-rate .thunder-label span{color:#8fa6b8;font-size:12px;font-weight:600;margin-left:4px}
-#thunder-rate .thunder-bar{height:5px;margin-top:8px;border-radius:99px;background:#162433;overflow:hidden}
-#thunder-rate .thunder-bar i{display:block;height:100%;width:var(--w);transform-origin:left;border-radius:99px;background:linear-gradient(90deg,#1ea0dc,#57c8e8,#f0c040);background-size:200% 100%;animation:thunder-bar 1.2s .35s cubic-bezier(.2,.9,.25,1) forwards,thunder-shine 2.4s linear infinite}
-@keyframes thunder-bar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
-#thunder-rate .thunder-value{min-width:96px;text-align:right;color:#57c8e8;font-weight:800;font-size:20px;font-variant-numeric:tabular-nums;white-space:nowrap;}
-#thunder-rate .thunder-foot{position:relative;padding:4px 20px 16px;color:#8fa6b8;font-size:12.5px;animation:thunder-row .65s .38s both}
-@media(max-width:480px){#thunder-rate .thunder-value{min-width:78px;font-size:17px}#thunder-rate .thunder-slot{width:38px;height:38px;flex-basis:38px}#thunder-rate .thunder-slot svg{width:20px;height:20px}
-#thunder-rate .thunder-icon-gold{color:#f0c040;background:none}
-#thunder-rate .thunder-icon-cyan{color:#57c8e8;background:none}}
+/* RF Thunder thunder-rate: simple kecil, font inherit, Lucide, tanpa border/judul, animate. */
+#thunder-rate,#thunder-rate *{box-sizing:border-box;font-family:inherit;border:none!important;outline:none!important;box-shadow:none!important}
+#thunder-rate{color:#e8eef4;max-width:520px;margin:0 auto;position:relative;overflow:hidden;animation:th-in .6s cubic-bezier(.2,.9,.25,1) both}
+#thunder-rate:after{content:"";position:absolute;top:0;left:-40%;width:35%;height:2px;background:linear-gradient(90deg,transparent,#57c8e8,#fff,#f0c040,transparent);animation:th-sweep 3.2s ease-in-out infinite}
+@keyframes th-in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes th-sweep{0%{left:-40%}55%,100%{left:105%}}
+#thunder-rate .th-rows{padding:8px 6px;display:grid;gap:4px}
+#thunder-rate .th-row{display:flex;align-items:center;gap:10px;padding:7px 8px;transition:transform .25s;animation:th-row .55s cubic-bezier(.2,.9,.25,1) both}
+#thunder-rate .th-row:nth-child(2){animation-delay:.1s}#thunder-rate .th-row:nth-child(3){animation-delay:.2s}
+@keyframes th-row{from{opacity:0;transform:translateX(-16px)}to{opacity:1;transform:none}}
+#thunder-rate .th-row:hover{transform:translateY(-1px) scale(1.01)}
+#thunder-rate .th-slot{width:32px;height:32px;flex:0 0 32px;display:flex;align-items:center;justify-content:center;animation:th-float 2.6s ease-in-out infinite}
+@keyframes th-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
+#thunder-rate .th-slot svg{width:20px;height:20px}
+#thunder-rate .th-gold{color:#f0c040}#thunder-rate .th-cyan{color:#57c8e8}
+#thunder-rate .th-main{flex:1;min-width:0}
+#thunder-rate .th-label{font-weight:700;font-size:13.5px;line-height:1.3}
+#thunder-rate .th-label span{color:#8fa6b8;font-size:11.5px;font-weight:600;margin-left:4px}
+#thunder-rate .th-bar{height:3px;margin-top:5px;border-radius:99px;background:#162433;overflow:hidden}
+#thunder-rate .th-bar i{display:block;height:100%;width:var(--w);transform-origin:left;border-radius:99px;background:linear-gradient(90deg,#1ea0dc,#57c8e8,#f0c040);background-size:200% 100%;animation:th-bar 1s .3s cubic-bezier(.2,.9,.25,1) forwards,th-shine 2.4s linear infinite}
+@keyframes th-bar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes th-shine{to{background-position:200% 0}}
+#thunder-rate .th-value{min-width:64px;text-align:right;color:#57c8e8;font-weight:800;font-size:16px;font-variant-numeric:tabular-nums;white-space:nowrap}
+#thunder-rate .th-soon{color:#8fa6b8;font-size:13px}
 @media(prefers-reduced-motion:reduce){#thunder-rate *{animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important}}
-
-#thunder-rate,#thunder-rate *{border:none!important;outline:none!important;box-shadow:none!important}

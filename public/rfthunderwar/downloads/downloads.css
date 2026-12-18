@@ -1,14 +1,25 @@
-/* RF THUNDER — Downloads (public/rfthunderwar/downloads/downloads.css)
-   Scoped: every rule starts with #thunder-downloads so it cannot leak into
-   the rfthunderwar.com site around it (same rule as webnvm). */
-#thunder-downloads{box-sizing:border-box;font-family:system-ui,Arial,sans-serif;background:#0b0f1a;color:#e8ecf5;border:1px solid #26304d;border-radius:16px;padding:28px;max-width:1000px;margin:0 auto}
-#thunder-downloads *{box-sizing:border-box}
-#thunder-downloads h2{margin:0 0 12px;font-size:32px;letter-spacing:.5px}
-#thunder-downloads h2 span{color:#ffd23f}
-#thunder-downloads p{color:#cbd5e1;line-height:1.6}
-#thunder-downloads a{color:#ffd23f;text-decoration:none;font-weight:700}
-#thunder-downloads .thunder-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
-#thunder-downloads .thunder-card{background:#131a2e;border:1px solid #26304d;border-radius:16px;padding:22px}
-#thunder-downloads .thunder-card h3{margin-top:0}
-#thunder-downloads table{width:100%;border-collapse:collapse}
-#thunder-downloads td,#thunder-downloads th{padding:12px;border-bottom:1px solid #26304d;text-align:left}
+/* RF Thunder thunder-downloads: simple kecil, font inherit, Lucide, tanpa border/judul, animate. */
+#thunder-downloads,#thunder-downloads *{box-sizing:border-box;font-family:inherit;border:none!important;outline:none!important;box-shadow:none!important}
+#thunder-downloads{color:#e8eef4;max-width:520px;margin:0 auto;position:relative;overflow:hidden;animation:th-in .6s cubic-bezier(.2,.9,.25,1) both}
+#thunder-downloads:after{content:"";position:absolute;top:0;left:-40%;width:35%;height:2px;background:linear-gradient(90deg,transparent,#57c8e8,#fff,#f0c040,transparent);animation:th-sweep 3.2s ease-in-out infinite}
+@keyframes th-in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes th-sweep{0%{left:-40%}55%,100%{left:105%}}
+#thunder-downloads .th-rows{padding:8px 6px;display:grid;gap:4px}
+#thunder-downloads .th-row{display:flex;align-items:center;gap:10px;padding:7px 8px;transition:transform .25s;animation:th-row .55s cubic-bezier(.2,.9,.25,1) both}
+#thunder-downloads .th-row:nth-child(2){animation-delay:.1s}#thunder-downloads .th-row:nth-child(3){animation-delay:.2s}
+@keyframes th-row{from{opacity:0;transform:translateX(-16px)}to{opacity:1;transform:none}}
+#thunder-downloads .th-row:hover{transform:translateY(-1px) scale(1.01)}
+#thunder-downloads .th-slot{width:32px;height:32px;flex:0 0 32px;display:flex;align-items:center;justify-content:center;animation:th-float 2.6s ease-in-out infinite}
+@keyframes th-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
+#thunder-downloads .th-slot svg{width:20px;height:20px}
+#thunder-downloads .th-gold{color:#f0c040}#thunder-downloads .th-cyan{color:#57c8e8}
+#thunder-downloads .th-main{flex:1;min-width:0}
+#thunder-downloads .th-label{font-weight:700;font-size:13.5px;line-height:1.3}
+#thunder-downloads .th-label span{color:#8fa6b8;font-size:11.5px;font-weight:600;margin-left:4px}
+#thunder-downloads .th-bar{height:3px;margin-top:5px;border-radius:99px;background:#162433;overflow:hidden}
+#thunder-downloads .th-bar i{display:block;height:100%;width:var(--w);transform-origin:left;border-radius:99px;background:linear-gradient(90deg,#1ea0dc,#57c8e8,#f0c040);background-size:200% 100%;animation:th-bar 1s .3s cubic-bezier(.2,.9,.25,1) forwards,th-shine 2.4s linear infinite}
+@keyframes th-bar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes th-shine{to{background-position:200% 0}}
+#thunder-downloads .th-value{min-width:64px;text-align:right;color:#57c8e8;font-weight:800;font-size:16px;font-variant-numeric:tabular-nums;white-space:nowrap}
+#thunder-downloads .th-soon{color:#8fa6b8;font-size:13px}
+@media(prefers-reduced-motion:reduce){#thunder-downloads *{animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important}}

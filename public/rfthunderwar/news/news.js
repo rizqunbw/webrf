@@ -1,9 +1,4 @@
-/* RF THUNDER — News (public/rfthunderwar/news/news.js)
-   Injected inline by loader.html. Idempotent: the polling loader may
-   re-inject this file when it changes on GitHub. */
-(function () {
-  "use strict";
-  var root = document.getElementById("thunder-news");
-  if (!root) return;
-  root.dataset.thunderReady = "1";
-})();
+(function(){"use strict";var r=document.getElementById("thunder-news");if(!r||r.dataset.thDone)return;r.dataset.thDone="1";
+r.querySelectorAll("[data-count]").forEach(function(el){var t=+el.dataset.count,p=el.dataset.prefix||"",s=null;
+function step(ts){if(!s)s=ts;var k=Math.min(1,(ts-s)/900);el.textContent=p+Math.round(t*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(step);}
+requestAnimationFrame(step);});})();

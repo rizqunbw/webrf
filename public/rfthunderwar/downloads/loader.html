@@ -1,98 +1,26 @@
-<!-- RF THUNDER — Downloads loader (public/rfthunderwar/downloads/loader.html)
-     CKEditor bootstrap, same system as webnvm (npclist/droplist/combine):
-     install its contents in CKEditor ONCE on the rfthunderwar.com page;
-     it then retrieves downloads.html, downloads.css and downloads.js from GitHub
-     by itself and auto-refreshes when a new commit lands — no re-paste.
-     How: poll the GitHub API for the latest commit on main every second
-     (ETag conditional request, so an unchanged repo answers 304 and does
-     not burn the API rate limit); on a new commit, fetch the three files
-     as TEXT from raw.githubusercontent.com pinned to that commit SHA and
-     inject them inline — a style element for the CSS, a script
-     element with textContent for the JS. Inline injection is required
-     because raw GitHub serves text/plain + nosniff, so linking or
-     script-src pointing at it is refused by the browser. If the API fails, fall back to the main
-     branch raw files (throttled). Edit only downloads.html/.css/.js for
-     content changes. -->
-<div id="thunder-downloads-loader"><p style="text-align:center;color:#ffd23f;padding:25px">Loading Downloads...</p></div>
+<div id="thunder-downloads-loader"><p style="text-align:center;color:#ffd23f;padding:18px">Loading...</p></div>
 <script>
-(function () {
-  "use strict";
-  var REPO = "rizqunbw/webrf";
-  var API = "https://api.github.com/repos/" + REPO + "/commits/main";
-  var RAW = "https://raw.githubusercontent.com/" + REPO + "/";
-  var DIR = "public/rfthunderwar/downloads/";
-  var FILES = ["downloads.html", "downloads.css", "downloads.js"];
-  var target = document.getElementById("thunder-downloads-loader");
-  var STYLE_ID = "thunder-downloads-style";
-  if (!target || target.dataset.thunderLiveStarted === "1") return;
-  target.dataset.thunderLiveStarted = "1";
-  var lastHTML = null, lastCSS = null, lastJS = null;
-  var currentCommit = null, etag = null, busy = false, lastFallback = 0;
-  var scriptEl = null;
-
-  function getRaw(name, ref) {
-    return fetch(RAW + ref + "/" + DIR + name, { cache: "force-cache", headers: { "Accept": "text/plain" } })
-      .then(function (r) { if (!r.ok) throw Error(name + ": HTTP " + r.status); return r.text(); });
-  }
-  function render(files) {
-    if (files[1] && files[1] !== lastCSS) {
-      var style = document.getElementById(STYLE_ID);
-      if (!style) { style = document.createElement("style"); style.id = STYLE_ID; document.head.appendChild(style); }
-      style.textContent = files[1];
-      lastCSS = files[1];
-    }
-    if (files[0] !== lastHTML) {
-      var parsed = document.createElement("div");
-      parsed.innerHTML = files[0];
-      if (!parsed.querySelector("#thunder-downloads")) throw Error("Downloads HTML is missing its root element");
-      target.innerHTML = parsed.innerHTML;
-      lastHTML = files[0];
-    }
-    if (files[2] && files[2] !== lastJS) {
-      if (scriptEl) scriptEl.remove();
-      scriptEl = document.createElement("script");
-      scriptEl.textContent = files[2];
-      document.head.appendChild(scriptEl);
-      lastJS = files[2];
-    }
-  }
-  function latestCommit() {
-    var headers = { "Accept": "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28", "Cache-Control": "no-cache", "Pragma": "no-cache" };
-    if (etag) headers["If-None-Match"] = etag;
-    return fetch(API, { cache: "no-store", headers: headers }).then(function (r) {
-      if (r.status === 304) return null;
-      if (!r.ok) throw Error("GitHub API HTTP " + r.status);
-      var next = r.headers.get("ETag"); if (next) etag = next;
-      return r.json();
-    });
-  }
-  function refresh() {
-    if (busy || !document.documentElement.contains(target) || (document.hidden && lastHTML !== null)) return;
-    busy = true;
-    latestCommit().then(function (commit) {
-      if (!commit || !commit.sha || commit.sha === currentCommit) return;
-      var sha = commit.sha;
-      return Promise.all(FILES.map(function (name) { return getRaw(name, sha); })).then(function (files) {
-        render(files); currentCommit = sha;
-        console.info("[RF Thunder Downloads] Updated " + sha.slice(0, 7));
-      });
-    }).catch(function (err) {
-      var now = Date.now(); if (now - lastFallback < 15000) return; lastFallback = now;
-      return Promise.all(FILES.map(function (name) {
-        return fetch(RAW + "refs/heads/main/" + DIR + name + "?cb=" + now, { cache: "no-store" })
-          .then(function (r) { if (!r.ok) throw Error(name + " fallback HTTP " + r.status); return r.text(); });
-      })).then(function (files) { render(files); console.warn("[RF Thunder Downloads] Branch fallback:", err.message); });
-    }).catch(function (err) {
-      if (lastHTML === null) target.innerHTML = '<p style="color:#ffafa7;padding:14px">Downloads failed to load. Please refresh the page.</p>';
-      console.warn("[RF Thunder Downloads]", err.message);
-    }).then(function () { busy = false; });
-  }
-  refresh();
-  var timer = setInterval(function () {
-    if (!document.documentElement.contains(target)) { clearInterval(timer); return; }
-    refresh();
-  }, 1000);
-  document.addEventListener("visibilitychange", function () { if (!document.hidden) refresh(); });
-  window.addEventListener("focus", refresh);
+(function(){"use strict";
+var RAW="https://raw.githubusercontent.com/rizqunbw/webrf/refs/heads/main/public/rfthunderwar/downloads/";
+var FILES=["downloads.html","downloads.css","downloads.js"];
+var target=document.getElementById("thunder-downloads-loader");
+if(!target||target.dataset.thunderLiveStarted==="1")return;
+target.dataset.thunderLiveStarted="1";
+var last=["","",""],busy=false,scriptEl=null;
+function render(f){
+ if(f[1]!==last[1]){var st=document.getElementById("thunder-downloads-style");if(!st){st=document.createElement("style");st.id="thunder-downloads-style";document.head.appendChild(st);}st.textContent=f[1];last[1]=f[1];}
+ if(f[0]!==last[0]){var d=document.createElement("div");d.innerHTML=f[0];if(!d.querySelector("#thunder-downloads"))throw Error("root missing");target.innerHTML=d.innerHTML;last[0]=f[0];}
+ if(f[2]!==last[2]){if(scriptEl)scriptEl.remove();scriptEl=document.createElement("script");scriptEl.textContent=f[2];document.head.appendChild(scriptEl);last[2]=f[2];}
+}
+function refresh(){
+ if(busy||!document.documentElement.contains(target))return;busy=true;
+ var cb=Date.now();
+ Promise.all(FILES.map(function(n){return fetch(RAW+n+"?cb="+cb,{cache:"no-store"}).then(function(r){if(!r.ok)throw Error(n+" "+r.status);return r.text();});}))
+ .then(render).catch(function(e){console.warn("[thunder-downloads]",e.message);})
+ .then(function(){busy=false;});
+}
+refresh();setInterval(refresh,5000);
+document.addEventListener("visibilitychange",function(){if(!document.hidden)refresh();});
+window.addEventListener("focus",refresh);
 })();
 </script>
