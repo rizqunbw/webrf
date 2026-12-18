@@ -6,13 +6,30 @@ import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
 type Data = { items: string[]; monsters: [string, number, [number, number][]][] };
 const RAW = "https://raw.githubusercontent.com/rizqunbw/webrf/refs/heads/main/public/rfthunderwar/droplist/drop-data.json";
+const TTRAW = "https://raw.githubusercontent.com/rizqunbw/webrf/refs/heads/main/public/rfthunderwar/droplist/tooltip-data.json";
+const slug = (n: string) => "n-" + n.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+type TT = any;
+function Tooltip({ d, labels, x, y }: { d: TT; labels: any; x: number; y: number }) {
+  const rows: [string, any][] = [["type",d.type],["level",d.level??d.reqLevel],["hand",d.hand],["race",d.race],["division",d.division],["skill",d.skill],["ammo",Array.isArray(d.ammo)?d.ammo.join(", "):d.ammo],["durability",d.durability],["attack",d.attack],["force",d.force],["avgDefPwr",d.avgDefPwr],["avgDefRange",d.avgDefRange],["defSuccessRate",d.defSuccessRate],["element",d.element],["special",Array.isArray(d.special)?d.special.join(", "):d.special],["target",Array.isArray(d.target)?d.target.join(", "):d.target],["castDelay",d.castDelay],["useStatus",d.useStatus],["rental",d.rental]];
+  const left = Math.min(x + 18, window.innerWidth - 330), top = Math.min(y + 18, window.innerHeight - 420);
+  return <div className="pointer-events-none fixed z-[9999] w-[300px] p-3 text-[12px] leading-5" style={{ left: Math.max(8,left), top: Math.max(8,top), background:"rgba(24,30,38,.94)", border:`1px solid ${d.titleColor||"#C8D9FF"}`, color:"#D1D1D1" }}>
+    <div className="text-center text-[13px] font-semibold" style={{color:d.titleColor||"#C8D9FF"}}>{d.name}</div>
+    {d.iconUrl && <img src={d.iconUrl} className="float-right ml-2 h-16 w-16" />}
+    {rows.filter(r=>r[1]!=null&&r[1]!=="").map(r=><div key={r[0]} className="flex gap-2"><span className="w-[105px] shrink-0 text-right" style={{color:"#8DACDA"}}>{labels?.[r[0]]||r[0]}</span><span>{String(r[1])}</span></div>)}
+    {d.upgrade ? <div className="flex gap-2"><span className="w-[105px] shrink-0 text-right" style={{color:"#8DACDA"}}>{labels?.upgrade||"Upgrade"}</span><span>{"🪶".repeat(Math.min(d.upgrade,7))}</span></div> : null}
+    {Array.isArray(d.action) && <div className="flex gap-2"><span className="w-[105px] shrink-0 text-right" style={{color:"#8DACDA"}}>Action</span><span>{["Exchange","Sell","Drop","Store"].map((a,i)=><span key={a} style={{color:d.action[i]?"#00ff00":"#ff0000"}}>{a} </span>)}</span></div>}
+    {d.desc?.length ? <><div className="clear-both mt-1" style={{color:"#8DACDA"}}>{labels?.desc||"[Description]"}</div><div>{d.desc.map((seg:any,i:number)=><span key={i} style={{color:seg[1]}}>{seg[0]}</span>)}</div></> : null}
+  </div>;
+}
 const fmt = (p: number) => { const v = p / 10000; return (v >= 10 ? v.toFixed(1) : v >= 1 ? v.toFixed(2) : v >= 0.01 ? v.toFixed(3) : v.toFixed(4)).replace(/\.?0+$/, "") + "%"; };
 function App() {
   const [data, setData] = useState<Data | null>(null);
   const [q, setQ] = useState("");
   const [open, setOpen] = useState<string | null>(null);
   const [limit, setLimit] = useState(40);
-  useEffect(() => { fetch(RAW).then(r => r.json()).then(setData).catch(() => {}); }, []);
+  const [tt, setTt] = useState<any>(null);
+  const [hover, setHover] = useState<{d:any,x:number,y:number}|null>(null);
+  useEffect(() => { fetch(RAW).then(r => r.json()).then(setData).catch(() => {}); fetch(TTRAW).then(r=>r.json()).then(setTt).catch(()=>{}); }, []);
   const list = useMemo(() => {
     if (!data) return [];
     const s = q.trim().toLowerCase();
@@ -47,13 +64,14 @@ function App() {
                 {isOpen && (
                   <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ type: "spring", stiffness: 300, damping: 32 }} className="overflow-hidden">
                     <div className="grid grid-cols-1 gap-x-8 px-3 pb-3 pt-1 sm:grid-cols-2">
-                      {drops.map(d => (
-                        <div key={d[0]} className="flex items-center gap-2 py-1 text-[13px]">
-                          <Package className="h-3.5 w-3.5 shrink-0 text-cyan-400/70" />
+                      {drops.map(d => { const td = tt?.items?.[slug(data.items[d[0]])]; return (
+                        <div key={d[0]} className="flex cursor-pointer items-center gap-2 py-1 text-[13px]"
+                          onMouseMove={e=>td&&setHover({d:td,x:e.clientX,y:e.clientY})} onMouseLeave={()=>setHover(null)}
+                          onClick={e=>td&&setHover(hover?.d===td?null:{d:td,x:e.clientX,y:e.clientY})}>
+                          {td?.iconUrl ? <img src={td.iconUrl} loading="lazy" className="h-8 w-8 shrink-0" /> : <Package className="h-3.5 w-3.5 shrink-0 text-cyan-400/70" />}
                           <span className="flex-1 text-zinc-300">{data.items[d[0]]}</span>
                           <span className="font-medium tabular-nums text-amber-300">{fmt(d[1])}</span>
-                        </div>
-                      ))}
+                        </div>); })}
                     </div>
                     <Separator className="bg-white/10" />
                   </motion.div>
@@ -64,6 +82,7 @@ function App() {
         })}
       </div>
       {list.length > limit && <button onClick={() => setLimit(limit + 60)} className="mx-auto mt-5 block rounded-full bg-white/5 px-5 py-2 text-sm text-zinc-200 transition hover:bg-white/10">Show more</button>}
+      {hover && <Tooltip d={hover.d} labels={tt?.labels} x={hover.x} y={hover.y} />}
       {list.length === 0 && <p className="py-10 text-center text-sm text-zinc-500">No monster or item found.</p>}
     </div>
   );
