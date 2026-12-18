@@ -5,6 +5,7 @@ import { motion, AnimatePresence } from "motion/react";
 import { Search, ChevronDown, Package, Swords } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
+import { Spinner } from "@/components/ui/spinner";
 import { TT_ICONS } from "./icons";
 type Data = { items: string[]; monsters: [string, number, [number, number][]][] };
 const RAW = "https://raw.githubusercontent.com/rizqunbw/webrf/refs/heads/main/public/rfthunderwar/droplist/drop-data.json";
@@ -51,7 +52,7 @@ function App() {
     if (!s) return data.monsters;
     return data.monsters.filter(m => m[0].toLowerCase().includes(s) || m[2].some(d => data.items[d[0]].toLowerCase().includes(s)));
   }, [data, q]);
-  if (!data) return <div className="py-10 text-center text-sm text-zinc-400">Loading drop data…</div>;
+  if (!data) return <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="flex justify-center py-10"><Spinner className="size-8 text-amber-400" /></motion.div>;
   const s = q.trim().toLowerCase();
   return (
     <div className="w-full text-left">
