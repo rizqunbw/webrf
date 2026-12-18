@@ -31,9 +31,9 @@ Homepage `index.html` nav-nya juga nunjuk ke loader tiap fitur.
 ## Stack semua fitur (2026-12-18)
 Semua 12 fitur sekarang React asli + shadcn/ui + Animate UI/Motion + Lucide,
 di-bundle 1 file JS per fitur (kayak rate/droplist):
-- `rate/` source `react-rate/`, `droplist/` source `react-droplist/`
+- `rate/` source `react-rate/` (di folder ini), `droplist/` source `react-droplist/`
 - 10 fitur lain (news, guides, downloads, patchlogs, donatelist, npclist,
-  combine, newcharacter, miscellaneous, rules) source `react-features/`
+  combine, newcharacter, miscellaneous, rules) source `react-features/` (di folder ini)
   (komponen bareng `src/feature.tsx`, entry per fitur `src/entries/`,
   build `npm run build`). Isinya tetap "Coming soon" sampe owner nentuin.
 Loader: kalo HTML berubah, JS dijalanin ulang biar React mount lagi
