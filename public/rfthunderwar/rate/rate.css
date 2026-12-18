@@ -1,21 +1,17 @@
-/* RF Thunder thunder-rate: grid 3+3 kartu kecil, simple eye-catching, font inherit, Lucide, tanpa border/judul. Warna kalem, animasi sekali masuk. */
+/* RF Thunder rate: grid 3+3 kecil jauh, simple eye-catching kalem, Lucide, tanpa border/judul, font inherit. */
 #thunder-rate,#thunder-rate *{box-sizing:border-box;font-family:inherit;border:none!important;outline:none!important;box-shadow:none!important}
-#thunder-rate{color:#e8eef4;max-width:620px;margin:0 auto;padding:6px}
-#thunder-rate .th-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-#thunder-rate .th-card{background:rgba(255,255,255,.04);border-radius:14px;padding:16px 10px 14px;text-align:center;transition:transform .25s ease,background .25s ease;animation:th-card .5s cubic-bezier(.2,.9,.25,1) both}
-#thunder-rate .th-card:nth-child(2){animation-delay:.07s}
-#thunder-rate .th-card:nth-child(3){animation-delay:.14s}
-#thunder-rate .th-card:nth-child(4){animation-delay:.21s}
-#thunder-rate .th-card:nth-child(5){animation-delay:.28s}
-#thunder-rate .th-card:nth-child(6){animation-delay:.35s}
-@keyframes th-card{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-#thunder-rate .th-card:hover{transform:translateY(-3px);background:rgba(255,255,255,.07)}
-#thunder-rate .th-icon{width:38px;height:38px;margin:0 auto 8px;border-radius:50%;display:flex;align-items:center;justify-content:center}
-#thunder-rate .th-icon svg{width:19px;height:19px}
-#thunder-rate .th-gold{color:#d9a441;background:rgba(217,164,65,.12)}
-#thunder-rate .th-cyan{color:#4fb3d9;background:rgba(79,179,217,.12)}
-#thunder-rate .th-label{color:#9db4c6;font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase}
-#thunder-rate .th-value{color:#fff;font-size:20px;font-weight:800;line-height:1.25;margin-top:2px;font-variant-numeric:tabular-nums;white-space:nowrap}
-#thunder-rate .th-sub{color:#7e97ab;font-size:11.5px;font-weight:600;margin-top:1px}
-@media(max-width:480px){#thunder-rate .th-grid{grid-template-columns:repeat(2,1fr)}#thunder-rate .th-value{font-size:18px}}
-@media(prefers-reduced-motion:reduce){#thunder-rate *{animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important}}
+#thunder-rate{color:#e8eef4;max-width:420px;margin:0 auto;padding:2px}
+#thunder-rate .th-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+#thunder-rate .th-card{background:rgba(255,255,255,.025);border-radius:10px;padding:9px 4px 8px;text-align:center;transition:transform .25s ease,background .25s ease;animation:th-card .45s cubic-bezier(.2,.9,.25,1) both}
+#thunder-rate .th-card:nth-child(2){animation-delay:.06s}#thunder-rate .th-card:nth-child(3){animation-delay:.12s}#thunder-rate .th-card:nth-child(4){animation-delay:.18s}#thunder-rate .th-card:nth-child(5){animation-delay:.24s}#thunder-rate .th-card:nth-child(6){animation-delay:.3s}
+@keyframes th-card{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+#thunder-rate .th-card:hover{transform:translateY(-2px);background:rgba(255,255,255,.05)}
+#thunder-rate .th-icon{width:26px;height:26px;margin:0 auto 4px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+#thunder-rate .th-icon svg{width:13px;height:13px}
+#thunder-rate .th-gold{color:#d9a441;background:rgba(217,164,65,.1)}
+#thunder-rate .th-cyan{color:#4fb3d9;background:rgba(79,179,217,.1)}
+#thunder-rate .th-label{color:#9db4c6;font-size:9.5px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;white-space:nowrap}
+#thunder-rate .th-value{color:#fff;font-size:15px;font-weight:800;line-height:1.2;font-variant-numeric:tabular-nums;white-space:nowrap}
+#thunder-rate .th-sub{color:#7e97ab;font-size:9.5px;font-weight:600;white-space:nowrap}
+@media(max-width:380px){#thunder-rate{max-width:340px}#thunder-rate .th-value{font-size:13px}}
+@media(prefers-reduced-motion:reduce){#thunder-rate *{animation-duration:.01ms!important;transition:none!important}}
