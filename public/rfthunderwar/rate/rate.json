@@ -1,16 +1,55 @@
 {
   "server": "RF Thunder PvP",
   "updated": "2026-12-18",
-  "source": "HVNGuard/dynamic_player.json (rfparser, server thunder) + Drop/Animus/Mining manual (owner)",
+  "source": "HVNGuard/dynamic_player.json (rfparser, server thunder) + Drop/Animus/Mining/Upgrade/PvP manual (owner)",
   "rate": [
-    { "label": "Max Level", "value": "66" },
-    { "label": "EXP Rate (Normal) Lv 1-66", "value": "x99999" },
-    { "label": "EXP Rate (Premium) Lv 1-66", "value": "x99999" },
-    { "label": "Drop Rate (Normal)", "value": "x10" },
-    { "label": "Drop Rate (Premium)", "value": "x25" },
-    { "label": "Animus EXP (Normal)", "value": "x99999" },
-    { "label": "Animus EXP (Premium)", "value": "x99999" },
-    { "label": "Mining Rate (Normal)", "value": "x5" },
-    { "label": "Mining Rate (Premium)", "value": "x10" }
+    {
+      "label": "Max Level",
+      "value": "66"
+    },
+    {
+      "label": "Max Item Upgrade",
+      "value": "+7"
+    },
+    {
+      "label": "EXP Rate (Normal) Lv 1-66",
+      "value": "x99999"
+    },
+    {
+      "label": "EXP Rate (Premium) Lv 1-66",
+      "value": "x99999"
+    },
+    {
+      "label": "Animus EXP (Normal)",
+      "value": "x99999"
+    },
+    {
+      "label": "Animus EXP (Premium)",
+      "value": "x99999"
+    },
+    {
+      "label": "Drop Rate (Normal)",
+      "value": "x10"
+    },
+    {
+      "label": "Drop Rate (Premium)",
+      "value": "x25"
+    },
+    {
+      "label": "Mining Rate (Normal)",
+      "value": "x5"
+    },
+    {
+      "label": "Mining Rate (Premium)",
+      "value": "x10"
+    },
+    {
+      "label": "Max PvP Point (Normal)",
+      "value": "50,000"
+    },
+    {
+      "label": "Max PvP Point (Premium)",
+      "value": "100,000"
+    }
   ]
 }

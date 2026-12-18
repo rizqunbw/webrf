@@ -13,6 +13,7 @@ type CountingNumberProps = Omit<React.ComponentProps<'span'>, 'children'> & {
   fromNumber?: number;
   padStart?: boolean;
   decimalSeparator?: string;
+  thousandSeparator?: string;
   decimalPlaces?: number;
   transition?: SpringOptions;
   delay?: number;
@@ -28,6 +29,7 @@ function CountingNumber({
   inViewMargin = '0px',
   inViewOnce = true,
   decimalSeparator = '.',
+  thousandSeparator = '',
   transition = { stiffness: 90, damping: 50 },
   decimalPlaces = 0,
   delay = 0,
@@ -50,6 +52,13 @@ function CountingNumber({
       : numberStr.includes('.')
         ? (numberStr.split('.')[1]?.length ?? 0)
         : 0;
+
+  const withThousands = (txt: string) => {
+    if (!thousandSeparator) return txt;
+    const [intPart, fracPart] = txt.split(decimalSeparator);
+    const grouped = (intPart ?? '').replace(/\B(?=(\d{3})+(?!\d))/g, thousandSeparator);
+    return fracPart ? `${grouped}${decimalSeparator}${fracPart}` : grouped;
+  };
 
   const motionVal = useMotionValue(initiallyStable ? number : fromNumber);
   const springVal = useSpring(motionVal, transition);
@@ -83,7 +92,7 @@ function CountingNumber({
             : paddedInt;
         }
 
-        localRef.current.textContent = formatted;
+        localRef.current.textContent = withThousands(formatted);
       }
     });
     return () => unsubscribe();
@@ -99,7 +108,7 @@ function CountingNumber({
       const paddedInt = (intPart ?? '').padStart(finalIntLength, '0');
       out = fracPart ? `${paddedInt}${decimalSeparator}${fracPart}` : paddedInt;
     }
-    return out;
+    return withThousands(out);
   };
 
   const zeroText = padStart
