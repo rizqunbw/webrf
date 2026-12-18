@@ -1,0 +1,129 @@
+{
+  "server": "RF Thunder",
+  "updated": "2026-01-24",
+  "battlepass": [
+    "Battlepass dapat diakses di pojok kiri atas, Logo Thunder",
+    "Reward Battlepass Silver dapat diclaim oleh seluruh player; Gold dari Battlepass Golden",
+    "Battlepass Golden Activator dan Battlepass Level: GameCP > Topup > Donation",
+    "EXP Battlepass: Daily Quest, Afterwar Quest, Drop Chip & HSK"
+  ],
+  "rate": {
+    "maxLevel": "Phase 1: 55, Phase 2: TBA",
+    "maxEquipmentLevel": 60,
+    "expPremium": {
+      "level1_50": "x25.000",
+      "level51_53": "x3.000",
+      "level53_55": "x1.500"
+    },
+    "dropPremium": "x25",
+    "animusExpPremium": "x99999",
+    "maxLevelAnimus": 55,
+    "maxMAU": 55,
+    "maxSiege": 55,
+    "maxTrap": 55,
+    "ptStatus": "GM",
+    "ptSkill": "GM",
+    "ptForceSkill": "GM",
+    "skillBashLongDistanceFiring": "ON",
+    "guildHonor": "ON",
+    "maxPvPPremium": 100000,
+    "maxPvPNonPremium": 25000,
+    "chaosPotion": "Available",
+    "mauBlessing": "1 Week After OBT",
+    "buffDuration": "1080 secs (except Warrior Acceleration, Detonate)",
+    "dualLogin": "Enable",
+    "maxRaceCurrency": "4B"
+  },
+  "mau": {
+    "high": {
+      "price": 1750000000,
+      "repair": 500000000
+    },
+    "medium": {
+      "price": 1250000000,
+      "repair": 300000000
+    },
+    "low": {
+      "price": 750000000,
+      "repair": 150000000
+    }
+  },
+  "sellRate": [
+    "Cling 500.000 Money Race / 99 Pcs",
+    "Silver Pig Signature 100.000.000 Money Race / 99 Pcs (Farm Medium)",
+    "Silver Pig Signature 300.000.000 Money Race / 99 Pcs (High Farm)"
+  ],
+  "activeFeatures": [
+    "New Weapon Type S, SS",
+    "New Armor Type SS",
+    "Mask, Blade, Cape",
+    "New Shield/SubShield Type SS",
+    "Guild Point",
+    "Guild Skill",
+    "PvP Share",
+    "Combine Weapon Type C to Weapon Type S",
+    "Information Notice PitBoss Spawn",
+    "Rune",
+    "Daily Quest & After War",
+    "Battlepass",
+    "Gatcha Box",
+    "NPC Buffer",
+    "CODEX",
+    "Guild Honor",
+    "Auto Active Purse Charger",
+    "Dual Login",
+    "Magnet Loot [Only Race Currency]"
+  ],
+  "disableFeatures": [
+    "Rare Ore",
+    "Talic To Chip",
+    "Mail",
+    "Auction",
+    "Battle Dungeon",
+    "Quest Rathmot Igno (Stable 1-7)",
+    "Quest Stealth Cape",
+    "Quest Runing Elemental",
+    "Ball",
+    "Buff Me",
+    "Manual Mining",
+    "Drop ITB All Monster",
+    "Material Palmas/Knight Walker/Diadalos",
+    "T3 Reward in 2nd Job Specialist",
+    "Harento Cling",
+    "Monster Cloned Exp",
+    "Combine 1 Igno To 5 Talic",
+    "Stocker",
+    "Ruang Guild",
+    "Crafting (Job Specialist)",
+    "Weapon Intens From (Box Rare Ore)",
+    "Special Weapon",
+    "Rare D Wand 1 Hand",
+    "Delete Char level 50+",
+    "Quest 50 & 56",
+    "Skill Booster"
+  ],
+  "upgradeRate": [
+    "Type A/N: +1 ~ +7 Success",
+    "Type B: +1 - +6 Success",
+    "Type B: +6 - +7 Success or Fail",
+    "Type C / Armor SS: +1 - +6 Success, Fail",
+    "Type C / Armor SS: +6 - +7 Success, Fail or Downgrade",
+    "Speziale Type: +1 - +5 Success",
+    "Speziale Type: +5 - +7 Success, Fail",
+    "Speziale Type S: +1 ~ +7 Success, Fail",
+    "Speziale Type S G1-G2: +1 ~ +7 Success, Fail or Downgrade",
+    "Speziale Type SS: +1 ~ +7 Success, Fail or Downgrade"
+  ],
+  "archonCouncil": {
+    "minLevel": 55,
+    "cpt": 25000,
+    "pvp": 50000,
+    "goldPoint": 50000,
+    "money": 250000000
+  },
+  "vote": {
+    "minLevel": 55,
+    "totalOnline": "1440 Minute (Reset Per Week)",
+    "cpt": 50000
+  }
+}
