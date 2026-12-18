@@ -1,0 +1,6 @@
+@import "tailwindcss";
+@source "./**/*.tsx";
+/* shadcn zinc dark tokens, scoped ke #thunder-__FEATURE__, TANPA border.
+   __FEATURE__ diganti nama fitur pas build (build.mjs). */
+#thunder-__FEATURE__{--background:transparent;--foreground:#fafafa;--primary:#e4e4e7;--primary-foreground:#18181b;--secondary:rgba(255,255,255,.08);--secondary-foreground:#e4e4e7;--muted-foreground:#a1a1aa;--ring:#71717a;font-family:inherit;color:var(--foreground);width:100%;max-width:none;margin:0;padding:10px 0}
+#thunder-__FEATURE__ *{border:none!important;box-shadow:none!important;outline:none!important}

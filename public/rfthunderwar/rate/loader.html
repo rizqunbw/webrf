@@ -9,8 +9,9 @@ target.dataset.thunderLiveStarted="1";
 var last=["","",""],busy=false,scriptEl=null;
 function render(f){
  if(f[1]!==last[1]){var st=document.getElementById("thunder-rate-style");if(!st){st=document.createElement("style");st.id="thunder-rate-style";document.head.appendChild(st);}st.textContent=f[1];last[1]=f[1];}
- if(f[0]!==last[0]){var d=document.createElement("div");d.innerHTML=f[0];if(!d.querySelector("#thunder-rate"))throw Error("root missing");target.innerHTML=d.innerHTML;last[0]=f[0];}
- if(f[2]!==last[2]){if(scriptEl)scriptEl.remove();scriptEl=document.createElement("script");scriptEl.textContent=f[2];document.head.appendChild(scriptEl);last[2]=f[2];}
+ var htmlChanged=false;
+ if(f[0]!==last[0]){htmlChanged=true;var d=document.createElement("div");d.innerHTML=f[0];if(!d.querySelector("#thunder-rate"))throw Error("root missing");target.innerHTML=d.innerHTML;last[0]=f[0];}
+ if(f[2]!==last[2]||htmlChanged){if(scriptEl)scriptEl.remove();scriptEl=document.createElement("script");scriptEl.textContent=f[2];document.head.appendChild(scriptEl);last[2]=f[2];}
 }
 function refresh(){
  if(busy||!document.documentElement.contains(target))return;busy=true;
