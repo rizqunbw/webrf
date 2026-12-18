@@ -1,0 +1,5 @@
+@import "tailwindcss";
+@source "./**/*.tsx";
+/* shadcn zinc dark tokens, scoped ke #thunder-rate, TANPA border */
+#thunder-rate{--background:transparent;--foreground:#fafafa;--primary:#e4e4e7;--primary-foreground:#18181b;--secondary:rgba(255,255,255,.08);--secondary-foreground:#e4e4e7;--muted-foreground:#a1a1aa;--ring:#71717a;font-family:inherit;color:var(--foreground);max-width:460px;margin:0 auto;padding:8px 4px}
+#thunder-rate *{border:none!important;box-shadow:none!important;outline:none!important}
