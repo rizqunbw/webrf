@@ -4,6 +4,7 @@ import { motion, AnimatePresence } from "motion/react";
 import { Search, ChevronDown, Package, Swords } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
+import { TT_ICONS } from "./icons";
 type Data = { items: string[]; monsters: [string, number, [number, number][]][] };
 const RAW = "https://raw.githubusercontent.com/rizqunbw/webrf/refs/heads/main/public/rfthunderwar/droplist/drop-data.json";
 const TTRAW = "https://raw.githubusercontent.com/rizqunbw/webrf/refs/heads/main/public/rfthunderwar/droplist/tooltip-data.json";
@@ -12,12 +13,12 @@ type TT = any;
 function Tooltip({ d, labels, x, y }: { d: TT; labels: any; x: number; y: number }) {
   const rows: [string, any][] = [["type",d.type],["level",d.level??d.reqLevel],["hand",d.hand],["race",d.race],["division",d.division],["skill",d.skill],["ammo",Array.isArray(d.ammo)?d.ammo.join(", "):d.ammo],["durability",d.durability],["attack",d.attack],["force",d.force],["avgDefPwr",d.avgDefPwr],["avgDefRange",d.avgDefRange],["defSuccessRate",d.defSuccessRate],["element",d.element],["special",Array.isArray(d.special)?d.special.join(", "):d.special],["target",Array.isArray(d.target)?d.target.join(", "):d.target],["castDelay",d.castDelay],["useStatus",d.useStatus],["rental",d.rental]];
   const left = Math.min(x + 18, window.innerWidth - 330), top = Math.min(y + 18, window.innerHeight - 420);
-  return <div className="pointer-events-none fixed z-[9999] w-[300px] p-3 text-[12px] leading-5" style={{ left: Math.max(8,left), top: Math.max(8,top), background:"rgba(24,30,38,.94)", border:`1px solid ${d.titleColor||"#C8D9FF"}`, color:"#D1D1D1" }}>
+  return <div className="thunder-tt pointer-events-none fixed z-[9999] w-[300px] p-3 text-[12px] leading-5" style={{ left: Math.max(8,left), top: Math.max(8,top), background:"#0c0e12", border:"1px solid #0099ff", borderRadius:4, boxShadow:"0 8px 24px rgba(0,0,0,.6)", color:"#ffffff" }}>
     <div className="text-center text-[13px] font-semibold" style={{color:d.titleColor||"#C8D9FF"}}>{d.name}</div>
     {d.iconUrl && <img src={d.iconUrl} className="float-right ml-2 h-16 w-16" />}
     {rows.filter(r=>r[1]!=null&&r[1]!=="").map(r=><div key={r[0]} className="flex gap-2"><span className="w-[105px] shrink-0 text-right" style={{color:"#8DACDA"}}>{labels?.[r[0]]||r[0]}</span><span>{String(r[1])}</span></div>)}
-    {d.upgrade ? <div className="flex gap-2"><span className="w-[105px] shrink-0 text-right" style={{color:"#8DACDA"}}>{labels?.upgrade||"Upgrade"}</span><span>{"🪶".repeat(Math.min(d.upgrade,7))}</span></div> : null}
-    {Array.isArray(d.action) && <div className="flex gap-2"><span className="w-[105px] shrink-0 text-right" style={{color:"#8DACDA"}}>Action</span><span>{["Exchange","Sell","Drop","Store"].map((a,i)=><span key={a} style={{color:d.action[i]?"#00ff00":"#ff0000"}}>{a} </span>)}</span></div>}
+    {d.upgrade ? <div className="flex gap-2"><span className="w-[105px] shrink-0 text-right" style={{color:"#8DACDA"}}>{labels?.upgrade||"Upgrade"}</span><span>{Array.from({length:Math.min(d.upgrade,7)}).map((_,i)=><img key={i} src={TT_ICONS.feather} className="inline h-[22px] w-[14px] align-middle" />)}</span></div> : null}
+    {Array.isArray(d.action) && <div className="flex gap-2"><span className="w-[105px] shrink-0 text-right" style={{color:"#8DACDA"}}>Action</span><span className="whitespace-nowrap">{["exchange","sell","drop","store"].map((a,i)=><img key={a} title={a} src={TT_ICONS[a+(d.action[i]?"-yes":"-no")]} className="mr-1 inline h-[22px] w-[22px] align-middle" />)}</span></div>}
     {d.desc?.length ? <><div className="clear-both mt-1" style={{color:"#8DACDA"}}>{labels?.desc||"[Description]"}</div><div>{d.desc.map((seg:any,i:number)=><span key={i} style={{color:seg[1]}}>{seg[0]}</span>)}</div></> : null}
   </div>;
 }
