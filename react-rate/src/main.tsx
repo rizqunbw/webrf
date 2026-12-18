@@ -8,8 +8,8 @@ import { CountingNumber } from "@/components/animate-ui/primitives/texts/countin
 
 const groups = [
   { icon: Zap, color: "text-cyan-300", label: "EXP Rate", range: "Lv 1-66", normal: 99999, premium: 99999 },
-  { icon: Package, color: "text-cyan-300", label: "Drop Rate", range: "", normal: 10, premium: 25 },
   { icon: Star, color: "text-violet-300", label: "Animus EXP", range: "", normal: 99999, premium: 99999 },
+  { icon: Package, color: "text-cyan-300", label: "Drop Rate", range: "", normal: 10, premium: 25 },
   { icon: Mountain, color: "text-cyan-300", label: "Mining Rate", range: "", normal: 5, premium: 10 },
 ]
 const fade = { hidden: { opacity: 0, y: 14, filter: "blur(6px)" }, show: (i: number) => ({ opacity: 1, y: 0, filter: "blur(0px)", transition: { delay: i * 0.09, type: "spring" as const, stiffness: 160, damping: 20 } }) }
