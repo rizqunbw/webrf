@@ -1,6 +1,11 @@
-# webrf — RF Thunder website
+# webrf — semua website RF, satu folder per server
 
-Structure mirrors webnvm: everything under `public/`, one folder per feature
-(news, guides, downloads, rate, patchlogs, donatelist, droplist, npclist, combine).
-Edit here via GitHub, then deploy `public/`.
-Rates/prices are TBA until the owner sets them — do not invent numbers.
+Struktur: `public/<server>/`, satu folder per server.
+
+- `public/rfthunder/` — website RF Thunder (news, guides, downloads, rate,
+  patchlogs, donatelist, droplist, npclist, combine; satu folder per fitur)
+- `public/rfnevermind/` — disiapkan untuk website RF Nevermind
+
+Server baru = folder baru di `public/`, jangan taro file website langsung
+di `public/`. Edit lewat GitHub, deploy `public/`.
+Rates/prices TBA sampai owner set — jangan ngarang angka.
