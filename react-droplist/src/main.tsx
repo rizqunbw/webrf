@@ -12,7 +12,7 @@ const slug = (n: string) => "n-" + n.toLowerCase().replace(/[^a-z0-9]+/g, "-").r
 type TT = any;
 function Tooltip({ d, labels, x, y }: { d: TT; labels: any; x: number; y: number }) {
   const rows: [string, any][] = [["type",d.type],["level",d.level??d.reqLevel],["hand",d.hand],["race",d.race],["division",d.division],["skill",d.skill],["ammo",Array.isArray(d.ammo)?d.ammo.join(", "):d.ammo],["durability",d.durability],["attack",d.attack],["force",d.force],["avgDefPwr",d.avgDefPwr],["avgDefRange",d.avgDefRange],["defSuccessRate",d.defSuccessRate],["element",d.element],["special",Array.isArray(d.special)?d.special.join(", "):d.special],["target",Array.isArray(d.target)?d.target.join(", "):d.target],["castDelay",d.castDelay],["useStatus",d.useStatus],["rental",d.rental]];
-  const left = Math.min(x + 18, window.innerWidth - 330), top = Math.min(y + 18, window.innerHeight - 420);
+  const left = x + 330 < window.innerWidth ? x + 18 : x - 318, top = y + 440 < window.innerHeight ? y + 18 : Math.max(8, y - 380);
   return <div className="thunder-tt pointer-events-none fixed z-[9999] w-[300px] p-3 text-[12px] leading-5" style={{ left: Math.max(8,left), top: Math.max(8,top), background:"#0c0e12", border:"1px solid #0099ff", borderRadius:4, boxShadow:"0 8px 24px rgba(0,0,0,.6)", color:"#ffffff" }}>
     <div className="text-center text-[13px] font-semibold" style={{color:d.titleColor||"#C8D9FF"}}>{d.name}</div>
     {d.iconUrl && <img src={d.iconUrl} className="float-right ml-2 h-16 w-16" />}
